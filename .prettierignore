@@ -1,0 +1,6 @@
+dist
+coverage
+node_modules
+benchmark/data/*.jsonl
+benchmark/results/*.json
+package-lock.json

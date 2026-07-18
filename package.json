@@ -1,0 +1,47 @@
+{
+  "name": "docuparse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Schema-validated invoice extraction with Claude, PostgreSQL, REST, GraphQL, and field-level evaluation.",
+  "license": "MIT",
+  "author": "Saithej2k",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "npm run format:check && npm run typecheck && npm test",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "dev": "tsx watch src/server.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "benchmark": "tsx src/benchmark/cli.ts --provider recorded --output benchmark/results/latest.json",
+    "benchmark:claude": "tsx src/benchmark/cli.ts --provider claude --output benchmark/results/claude-latest.json",
+    "benchmark:generate": "tsx scripts/generate-benchmark.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.112.3",
+    "@fastify/multipart": "^10.1.0",
+    "@fastify/swagger": "^9.8.1",
+    "@fastify/swagger-ui": "^6.1.0",
+    "dotenv": "^16.6.1",
+    "fastify": "^5.10.0",
+    "graphql": "^16.11.0",
+    "pg": "^8.22.0",
+    "prom-client": "^15.1.3",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@types/pg": "^8.15.5",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}
